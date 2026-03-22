@@ -3,17 +3,20 @@ import 'package:everest_engineering/screens/profile.dart';
 import 'package:flutter/material.dart';
 
 class Home extends StatelessWidget {
-  const Home({super.key});
+  final String username;
+  final String email;
+  const Home({super.key, required this.username, required this.email});
   @override
   Widget build(BuildContext context) {
-    final userName = ModalRoute.of(context)!.settings.arguments as String;
     return DefaultTabController(
       length: 2,
       child: Scaffold(
         body: TabBarView(
           children: <Widget>[
             Center(child: const HomeScreen()),
-            Center(child: Profile(userName: userName)),
+            Center(
+              child: Profile(username: username, email: email),
+            ),
           ],
         ),
         bottomNavigationBar: BottomAppBar(
