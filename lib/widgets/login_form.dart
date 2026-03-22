@@ -1,4 +1,4 @@
-import 'package:everest_engineering/widgets/home.dart';
+import 'package:everest_engineering/services/login_service.dart';
 import 'package:flutter/material.dart';
 
 class LoginState extends StatefulWidget {
@@ -9,46 +9,8 @@ class LoginState extends StatefulWidget {
 
 class _LoginForm extends State<LoginState> {
   final TextEditingController _usernameController = TextEditingController();
-  final TextEditingController _passwordController = TextEditingController();
-  void login() {
-    String username = _usernameController.text;
-    String password = _passwordController.text;
-
-    if (username != '' && password != '') {
-      showDialog(
-        context: context,
-        builder: (BuildContext dialogueContext) => AlertDialog(
-          title: const Text("Confirm to Login"),
-          content: Text("Login Successful $username"),
-          actions: <Widget>[
-            ElevatedButton(
-              child: const Text("Okay"),
-              onPressed: () {
-                Navigator.pop(dialogueContext);
-                Navigator.push(
-                  context,
-                  MaterialPageRoute(
-                    builder: (context) => Home(),
-                    settings: RouteSettings(arguments: username),
-                  ),
-                );
-              },
-            ),
-
-            ElevatedButton(
-              onPressed: () {
-                Navigator.pop(context);
-              },
-              child: Text("Cancel"),
-            ),
-          ],
-        ),
-      );
-    }
-    _usernameController.clear();
-    _passwordController.clear();
-  }
-
+  final TextEditingController _emailController = TextEditingController();
+  final isLogged = true;
   @override
   Widget build(BuildContext context) {
     return Form(
@@ -68,15 +30,20 @@ class _LoginForm extends State<LoginState> {
               ),
             ),
             TextFormField(
-              controller: _passwordController,
+              controller: _emailController,
               decoration: InputDecoration(
-                hintText: "password@123",
-                labelText: "Password",
+                hintText: "chandu@example.com",
+                labelText: "Email",
                 border: OutlineInputBorder(),
               ),
             ),
             ElevatedButton(
-              onPressed: () => login(),
+              onPressed: () => LoginService.login(
+                _usernameController.text,
+                _emailController.text,
+                isLogged,
+                context,
+              ),
               style: ButtonStyle(
                 backgroundColor: WidgetStateProperty.all<Color>(
                   const Color.fromARGB(255, 33, 32, 32),
