@@ -49,16 +49,20 @@ class PersonListState extends State<PersonList> {
             itemBuilder: (context, index) {
               final person = persons[index];
               return Container(
-                margin: EdgeInsets.symmetric(vertical: 5, horizontal: 200),
+                margin: EdgeInsets.symmetric(vertical: 5, horizontal: 10),
                 padding: EdgeInsets.all(5),
-                height: 80,
-                width: 120,
+
+                height: 100,
                 child: Card(
                   elevation: 3,
                   child: Row(
                     mainAxisAlignment: MainAxisAlignment.spaceAround,
+
                     children: [
-                      Column(children: [Text(person.name), Text(person.email)]),
+                      Column(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [Text(person.name), Text(person.email)],
+                      ),
                       ElevatedButton(
                         onPressed: () {
                           showModalBottomSheet(
@@ -72,7 +76,7 @@ class PersonListState extends State<PersonList> {
                             },
                           );
                         },
-                        child: Text("Edit Person"),
+                        child: Icon(Icons.edit),
                       ),
                       ElevatedButton(
                         onPressed: () {
