@@ -11,6 +11,9 @@ class _LoginForm extends State<LoginState> {
   final TextEditingController _usernameController = TextEditingController();
   final TextEditingController _emailController = TextEditingController();
   final isLogged = true;
+  final emailRegex = RegExp(
+    r"^[a-zA-Z0-9.a-zA-Z0-9.!#$%&'*+-/=?^_`{|}~]+@[a-zA-Z0-9]+\.[a-zA-Z]+",
+  );
   @override
   Widget build(BuildContext context) {
     return Form(
@@ -28,6 +31,12 @@ class _LoginForm extends State<LoginState> {
                 labelText: "User Name",
                 border: OutlineInputBorder(),
               ),
+              validator: (value) {
+                if (value == null || value.isEmpty) {
+                  return 'Person name is required';
+                }
+                return null;
+              },
             ),
             TextFormField(
               controller: _emailController,
@@ -36,6 +45,15 @@ class _LoginForm extends State<LoginState> {
                 labelText: "Email",
                 border: OutlineInputBorder(),
               ),
+              validator: (value) {
+                if (value == null || value.isEmpty) {
+                  return 'Email is required';
+                }
+                if (!emailRegex.hasMatch(value)) {
+                  return "Enter Valid email";
+                }
+                return null;
+              },
             ),
             ElevatedButton(
               onPressed: () => LoginService.login(

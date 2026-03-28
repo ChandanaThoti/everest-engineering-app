@@ -46,6 +46,12 @@ class _PersonForm extends State<PersonState> {
                 labelText: "Person Name",
                 border: OutlineInputBorder(),
               ),
+              validator: (value) {
+                if (value == null || value.isEmpty) {
+                  return 'Person name is required';
+                }
+                return null;
+              },
             ),
             TextFormField(
               controller: _emailController,
