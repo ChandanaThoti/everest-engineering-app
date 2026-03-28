@@ -8,6 +8,8 @@
 	<true/>
 	<key>NSCameraUsageDescription</key>
 	<string>Camera permission</string>
+	<key>NSUserNotificationUsageDescription</key>
+	<string>We use notifications to remind you about important events.</string>
 	<key>CFBundleDevelopmentRegion</key>
 	<string>$(DEVELOPMENT_LANGUAGE)</string>
 	<key>CFBundleDisplayName</key>
