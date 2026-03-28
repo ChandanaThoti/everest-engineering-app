@@ -1,4 +1,5 @@
 import 'package:everest_engineering/config/shared_pref.dart';
+import 'package:everest_engineering/notifications/notification_service.dart';
 import 'package:everest_engineering/widgets/home.dart';
 import 'package:everest_engineering/widgets/welcome.dart';
 import 'package:flutter/material.dart';
@@ -29,10 +30,10 @@ class LoginService {
                 Navigator.push(
                   context,
                   MaterialPageRoute(
-                    builder: (context) =>
-                        Home(username: username, email: email),
+                    builder: (context) => TabState(payload: "home"),
                   ),
                 );
+                NotificationService.showLocalNotification(username);
               },
             ),
 
