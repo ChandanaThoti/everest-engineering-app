@@ -1,9 +1,6 @@
-import 'package:everest_engineering/cubit/auth_cubit.dart';
-import 'package:everest_engineering/cubit/auth_cubit_state.dart';
 import 'package:everest_engineering/screens/home_screen.dart';
 import 'package:everest_engineering/screens/profile.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
 
 class TabState extends StatefulWidget {
   final int? index;
