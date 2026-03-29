@@ -1,7 +1,10 @@
+import 'package:everest_engineering/bloc/auth_bloc.dart';
+import 'package:everest_engineering/cubit/auth_cubit.dart';
 import 'package:everest_engineering/notifications/notification_service.dart';
 import 'package:everest_engineering/widgets/home.dart';
 import 'package:everest_engineering/widgets/welcome.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 final GlobalKey<NavigatorState> navigatorKey = GlobalKey<NavigatorState>();
@@ -11,7 +14,15 @@ void main() async {
   final SharedPreferences prefs = await SharedPreferences.getInstance();
   final isLogged = prefs.getBool('isLogged') ?? false;
 
-  runApp(MyApp(isLoggedIn: isLogged));
+  runApp(
+    MultiBlocProvider(
+      providers: [
+        BlocProvider(create: (_) => AuthBloc()),
+        BlocProvider(create: (_) => ProfileCubit()),
+      ],
+      child: MyApp(isLoggedIn: isLogged),
+    ),
+  );
 }
 
 class MyApp extends StatelessWidget {
@@ -22,7 +33,7 @@ class MyApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return MaterialApp(
       navigatorKey: navigatorKey,
-      home: isLoggedIn ? TabState(payload: 'home') : Welcome(),
+      home: isLoggedIn ? TabState(index: null) : Welcome(),
       debugShowCheckedModeBanner: false,
     );
   }
