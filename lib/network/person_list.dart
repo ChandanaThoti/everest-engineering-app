@@ -32,17 +32,6 @@ class PersonListState extends State<PersonList> {
   Widget buildTodos(List<Person> persons) {
     return Column(
       children: [
-        ElevatedButton(
-          onPressed: () {
-            showModalBottomSheet(
-              context: context,
-              builder: (BuildContext bc) {
-                return PersonState();
-              },
-            );
-          },
-          child: Text('Add Person'),
-        ),
         Expanded(
           child: ListView.builder(
             itemCount: persons.length,
