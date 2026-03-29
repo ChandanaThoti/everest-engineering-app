@@ -1,7 +1,6 @@
 import 'package:everest_engineering/bloc/auth_bloc.dart';
 import 'package:everest_engineering/bloc/auth_event.dart';
 import 'package:everest_engineering/bloc/auth_state.dart';
-import 'package:everest_engineering/cubit/auth_cubit.dart';
 import 'package:everest_engineering/widgets/show_dialogue.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';

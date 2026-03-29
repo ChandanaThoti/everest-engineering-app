@@ -1,35 +1,20 @@
+import 'package:everest_engineering/cubit/auth_cubit.dart';
+import 'package:everest_engineering/cubit/auth_cubit_state.dart';
 import 'package:everest_engineering/screens/home_screen.dart';
 import 'package:everest_engineering/screens/profile.dart';
 import 'package:flutter/material.dart';
-import 'package:shared_preferences/shared_preferences.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 
 class TabState extends StatefulWidget {
   final int? index;
-  final String payload;
-  const TabState({super.key, this.index, required this.payload});
+  final String? payload;
+
+  const TabState({super.key, this.index, this.payload});
   @override
   State<TabState> createState() => Tabs();
 }
 
 class Tabs extends State<TabState> {
-  String username = '';
-  String email = '';
-  Future<void> loadUserData() async {
-    final SharedPreferences prefs = await SharedPreferences.getInstance();
-    final String? loadedUsername = prefs.getString('username');
-    final String? loadedEmail = prefs.getString('email');
-    setState(() {
-      username = loadedUsername ?? '';
-      email = loadedEmail ?? '';
-    });
-  }
-
-  @override
-  void initState() {
-    super.initState();
-    loadUserData();
-  }
-
   @override
   Widget build(BuildContext context) {
     return DefaultTabController(
@@ -40,16 +25,14 @@ class Tabs extends State<TabState> {
         body: TabBarView(
           children: <Widget>[
             Center(child: HomeScreen()),
-            Center(
-              child: Profile(username: username, email: email),
-            ),
+            Center(child: ProfileState()),
           ],
         ),
         bottomNavigationBar: BottomAppBar(
           child: TabBar(
             tabs: [
-              Tab(icon: Icon(Icons.home)),
-              Tab(icon: Icon(Icons.person)),
+              Tab(icon: Icon(Icons.home), text: "Home"),
+              Tab(icon: Icon(Icons.person), text: "Profile"),
             ],
           ),
         ),
