@@ -1,12 +1,23 @@
+import 'package:everest_engineering/cubit/auth_cubit.dart';
+import 'package:everest_engineering/cubit/auth_cubit_state.dart';
 import 'package:everest_engineering/notifications/notification_service.dart';
 import 'package:everest_engineering/services/handle_upload.dart';
 import 'package:everest_engineering/services/login_service.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 
-class Profile extends StatelessWidget {
-  final String username;
-  final String email;
-  const Profile({super.key, required this.username, required this.email});
+class ProfileState extends StatefulWidget {
+  const ProfileState({super.key});
+  @override
+  State<ProfileState> createState() => Profile();
+}
+
+class Profile extends State<ProfileState> {
+  @override
+  void initState() {
+    super.initState();
+    context.read<ProfileCubit>().loadProfile();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -19,69 +30,74 @@ class Profile extends StatelessWidget {
       ScaffoldMessenger.of(
         // ignore: use_build_context_synchronously
         context,
-      ).showSnackBar(SnackBar(content: const Text('Remainder already set!')));
+      ).showSnackBar(SnackBar(content: const Text('Remainder set for 5 min!')));
     }
 
-    return MaterialApp(
-      home: Scaffold(
-        appBar: AppBar(
-          title: Text(
-            "Hello $username",
-            style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
-          ),
-        ),
-        body: Center(
-          child: Column(
+    return SafeArea(
+      child: BlocBuilder<ProfileCubit, AuthCubitState>(
+        builder: (context, state) {
+          return Column(
             crossAxisAlignment: CrossAxisAlignment.center,
-            spacing: 20,
             children: [
-              GalleryAccess(),
-              Column(
-                children: [
-                  Card(
-                    elevation: 5,
-                    margin: EdgeInsets.only(left: 60, right: 60, bottom: 20),
-                    child: Padding(
-                      padding: EdgeInsets.all(20),
-                      child: Row(
-                        spacing: 15,
-                        children: [
-                          Icon(Icons.person, size: 20),
-                          Text(
-                            "UserName:",
-                            style: TextStyle(fontWeight: FontWeight.bold),
-                          ),
-                          Text(username),
-                        ],
-                      ),
-                    ),
-                  ),
-                  Card(
-                    elevation: 5,
-                    margin: EdgeInsets.only(left: 60, right: 60, bottom: 20),
-                    child: Padding(
-                      padding: EdgeInsets.all(20),
-                      child: Row(
-                        spacing: 15,
-                        children: [
-                          Icon(Icons.email, size: 20),
-                          Text(
-                            "Email:",
-                            style: TextStyle(fontWeight: FontWeight.bold),
-                          ),
-                          Text(email),
-                        ],
-                      ),
-                    ),
-                  ),
-                ],
+              const SizedBox(height: 50),
+              Text(
+                "Hello ${state.username ?? ''}",
+                style: const TextStyle(
+                  fontSize: 20,
+                  fontWeight: FontWeight.bold,
+                ),
               ),
-
+              const SizedBox(height: 20),
+              const GalleryAccess(),
+              const SizedBox(height: 20),
+              Card(
+                elevation: 5,
+                margin: const EdgeInsets.symmetric(
+                  horizontal: 60,
+                  vertical: 10,
+                ),
+                child: Padding(
+                  padding: const EdgeInsets.all(20),
+                  child: Row(
+                    children: [
+                      const Icon(Icons.person),
+                      const SizedBox(width: 15),
+                      const Text(
+                        "UserName: ",
+                        style: TextStyle(fontWeight: FontWeight.bold),
+                      ),
+                      Text(state.username ?? ""),
+                    ],
+                  ),
+                ),
+              ),
+              Card(
+                elevation: 5,
+                margin: const EdgeInsets.symmetric(
+                  horizontal: 60,
+                  vertical: 10,
+                ),
+                child: Padding(
+                  padding: const EdgeInsets.all(20),
+                  child: Row(
+                    children: [
+                      const Icon(Icons.email),
+                      const SizedBox(width: 15),
+                      const Text(
+                        "Email: ",
+                        style: TextStyle(fontWeight: FontWeight.bold),
+                      ),
+                      Text(state.email ?? ""),
+                    ],
+                  ),
+                ),
+              ),
+              const SizedBox(height: 20),
               ElevatedButton(
                 onPressed: () => LoginService.logOut(context),
-                child: Text("LogOut"),
+                child: const Text("LogOut"),
               ),
-
+              const SizedBox(height: 20),
               ElevatedButton(
                 onPressed: () {
                   handleProfile();
@@ -89,8 +105,8 @@ class Profile extends StatelessWidget {
                 child: Text("Remind me in 5 min"),
               ),
             ],
-          ),
-        ),
+          );
+        },
       ),
     );
   }
