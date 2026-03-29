@@ -1,4 +1,5 @@
 import 'package:everest_engineering/network/person_list.dart';
+import 'package:everest_engineering/widgets/person_form.dart';
 import 'package:flutter/material.dart';
 
 class HomeScreen extends StatelessWidget {
@@ -19,7 +20,22 @@ class HomeScreen extends StatelessWidget {
         ),
         backgroundColor: const Color.fromARGB(255, 43, 42, 42),
       ),
-      body: Column(children: [Center(child: PersonList())]),
+      body: Column(
+        children: [
+          ElevatedButton(
+            onPressed: () {
+              showModalBottomSheet(
+                context: context,
+                builder: (BuildContext bc) {
+                  return PersonState();
+                },
+              );
+            },
+            child: Text('Add Person'),
+          ),
+          Center(child: PersonList()),
+        ],
+      ),
     );
   }
 }
